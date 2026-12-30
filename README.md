@@ -323,3 +323,35 @@ the pool.
   surface; OpenAPI schema at `/docs` scaffolds clients.
 * **mobile apps** — the SSE fallback and token auth fit constrained
   network stacks.
+
+## ⚠️ IMPORTANT — USE AT YOUR OWN RISK
+
+Llamarchy is experimental software provided free of charge and distributed "AS IS", without warranties of any kind.
+
+Llamarchy is designed to interact with AI language models (LLMs) and may provide them with access to tools, system resources, files, applications and other integrations.
+
+**An important part of the risk comes from the unpredictable nature of LLM behaviour.**
+
+AI models can generate incorrect, misleading, unexpected or potentially harmful instructions and decisions. They may misunderstand tasks, make incorrect assumptions, or perform actions that differ from the user's intentions.
+
+Depending on the connected model, configuration, permissions and available integrations, these actions may result in unintended file modifications, data loss, system configuration changes, application failures, excessive resource consumption or other damage to your computer.
+
+Llamarchy cannot guarantee that AI-generated decisions, instructions or actions will always be correct, safe or consistent with your intentions.
+
+**By choosing to install and use this software, you acknowledge that:**
+
+- You are responsible for evaluating the software and understanding its functionality before running it.
+- You are responsible for evaluating the behaviour and reliability of connected AI models.
+- You are responsible for reviewing configurations, permissions, connected tools and actions performed by AI agents.
+- You should maintain independent backups of important data.
+- You should initially test the software in an isolated environment or on a non-critical system.
+- You should never grant unnecessary administrative privileges or expose services to untrusted networks.
+- You accept the risks associated with using experimental AI-powered software and autonomous agents.
+
+The authors provide no guarantees regarding the correctness, reliability, security, accuracy, suitability or safety of AI-generated outputs or actions performed through this software.
+
+To the fullest extent permitted by applicable law, the authors disclaim liability for damages, data loss, system failures or other consequences arising from the installation, modification or use of this software, including consequences resulting from the behaviour, decisions or outputs of connected AI models.
+
+Nothing in this notice excludes or limits liability that cannot legally be excluded under applicable law.
+
+**Use Llamarchy only if you understand and accept the risks associated with AI-driven software.**
