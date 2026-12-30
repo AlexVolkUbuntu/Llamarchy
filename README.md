@@ -5,6 +5,8 @@ multi-agent / multi-endpoint engine, wrapped in a network API so
 frontends (web browser, mobile apps, other backends on other PCs) can
 fully drive and observe it.
 
+License: [Unlicense](LICENSE)
+
 ```
 ┌──────────────┐   REST /control/*   ┌──────────────────────────┐
 │  frontend    │◄───────────────────►│                          │
@@ -355,3 +357,34 @@ To the fullest extent permitted by applicable law, the authors disclaim liabilit
 Nothing in this notice excludes or limits liability that cannot legally be excluded under applicable law.
 
 **Use Llamarchy only if you understand and accept the risks associated with AI-driven software.**
+
+# Third-party software and licenses
+
+Llamarchy is an independent project.
+
+The original Llamarchy source code is released
+under The Unlicense.
+
+Third-party dependencies are NOT relicensed
+under The Unlicense. They retain their respective
+original licenses and copyrights.
+
+## Runtime dependencies
+
+| Component | License |
+|---|---|
+| requests | Apache-2.0 |
+| FastAPI | MIT |
+| Uvicorn | BSD-3-Clause |
+| Pydantic | MIT |
+| websockets | BSD-3-Clause |
+| python-multipart | Apache-2.0 |
+| httpx (MCP server) | Apache-2.0 |
+| psutil (optional) | BSD-3-Clause |
+| MCP Python SDK (optional) | MIT |
+
+Third-party software remains subject to its
+respective original license terms.
+
+See the individual projects for their complete
+license texts and copyright notices.
