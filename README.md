@@ -1,11 +1,9 @@
 # Llamarchy Backend
 
-Headless, cross-platform (Linux / Windows) backend for the proven
-Llamarchy multi-agent / multi-endpoint engine. This is the first
-component of the compound fullstack structure: the same engine the
-PyQt desktop app runs, wrapped in a network API so future frontends
-(web browser, mobile apps, other backends on other PCs) can fully
-drive and observe it.
+Headless, cross-platform (Linux / Windows) backend for the Llamarchy
+multi-agent / multi-endpoint engine, wrapped in a network API so
+frontends (web browser, mobile apps, other backends on other PCs) can
+fully drive and observe it.
 
 ```
 ┌──────────────┐   REST /control/*   ┌──────────────────────────┐
@@ -67,7 +65,7 @@ Endpoint-by-endpoint usage with copy-paste `curl` examples:
 Agents produce files on disk (images, audio, video, PDFs, archives —
 written by the core file tools, `core_run_python`, user tools). When
 an agent's **answer** mentions a real local file, the backend scans
-the message (the proven PyQt path scanner — absolute paths, `./`-,
+the message (the built-in path scanner — absolute paths, `./`-,
 `..`- and `~`-relative references, bare names like `output.png`
 resolved against the working directory and the app directory; a
 reference only counts when the file actually EXISTS, so ordinary
@@ -95,11 +93,9 @@ polluted with link text.
 
 ## Auto-reload — tools / MCP / prompts / names (live catalog)
 
-The original PyQt app re-read its lists **whenever a list was called**
-(e.g. every time the Create-Agent dialog opened) and shipped an
-agent-facing `core_reload_tools()` so agents could use tools **they
-created themselves** without restarting the app. The backend keeps both
-behaviours:
+The backend re-reads its lists **whenever a list is called** and ships
+an agent-facing `core_reload_tools()` so agents can use tools **they
+created themselves** without restarting. Both behaviours:
 
 * **Every listing re-reads disk first** — `GET /control/tools` re-scans
   `tools/`, `GET /control/prompts` re-scans `prompts/`,
@@ -123,8 +119,7 @@ behaviours:
   the moment they open.
 * Force endpoints for completeness: `POST /control/tools/reload`,
   `POST /control/prompts/reload`, `POST /control/mcp/reload`, and
-  `POST /control/catalog/reload` (all three at once — the REST
-  equivalent of the desktop app's Tools/Prompts/MCP Refresh buttons).
+  `POST /control/catalog/reload` (all three at once).
 
 ## Startup behaviour
 
@@ -192,9 +187,9 @@ persists into history.
 
 ## Endpoints
 
-### Full control — everything the PyQt GUI could do (`/control/*`)
+### Full control (`/control/*`)
 
-| PyQt control | REST |
+| Control | REST |
 | --- | --- |
 | input box / Send / Send-to-queue | `POST /control/message {text, mode: queue\|send_now}` |
 | pending queue view / clear | `GET` / `DELETE /control/queue` |
@@ -252,7 +247,7 @@ persists into history.
 
 The `send_event()` snippet from the `core_get_send_message_code` tool
 still works — messages enter the active session's history and the
-output stream, exactly like the PyQt app's EventServer.
+output stream.
 
 ## Interactive vs queue sessions
 
@@ -262,21 +257,21 @@ create interactive sessions that run until finished explicitly (or
 until a queued session preempts them — the preempted session is
 auto-saved, not lost; disable with `ML_PREEMPT_INTERACTIVE=0`).
 
-Interactive sessions start with **wait user input ON** (the proven
-PyQt default): agents hold their turns until the operator sends a
+Interactive sessions start with **wait user input ON**: agents hold
+their turns until the operator sends a
 message or presses Send Now — no more agents chatting away before you
 even start. Opt out with `{"wait_user_input": false}` in the request
 body; queue entries always run unattended (OFF).
 
-## Compatibility with the PyQt app
+## Session & agent file compatibility
 
 Session files, saved-agent files, the tools/ and prompts/ folders and
-the agent_dialogues/ store use the IDENTICAL formats. A session
-auto-saved by the desktop app (drop it into `sessions/` or `autosave/`)
-can be queued here, and vice versa. The agent auto-naming pool works
-the same too: drop your `names.txt` (one name per line) into the
-backend root — new agents get a random unused name from it, and the
-web console's name picker lists the pool.
+the agent_dialogues/ store use stable, portable formats: drop a saved
+session into `sessions/` or `autosave/` and it can be queued or loaded
+here. The agent auto-naming pool works the same way: drop a
+`names.txt` (one name per line) into the backend root — new agents get
+a random unused name from it, and the web console's name picker lists
+the pool.
 
 ## Configuration (environment variables)
 
@@ -324,7 +319,7 @@ web console's name picker lists the pool.
   backends can call each other's `/control/message` + `/queue/*`.
 * **web browser frontend** — DONE in v1: the built-in web console at
   `GET /` plus CORS support (`ML_CORS_ORIGINS`) for separately-served
-  frontends; WS `/ws/output` + `/control/*` cover the full PyQt
+  frontends; WS `/ws/output` + `/control/*` cover the full control
   surface; OpenAPI schema at `/docs` scaffolds clients.
 * **mobile apps** — the SSE fallback and token auth fit constrained
   network stacks.
