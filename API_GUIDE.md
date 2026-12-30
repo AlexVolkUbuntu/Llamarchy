@@ -613,7 +613,7 @@ directory page.
 
 ---
 
-## 9. Legacy TCP events
+## 9. TCP events
 
 The `send_event()` snippet produced by the core
 `core_get_send_message_code` tool still works — point it at the TCP
@@ -629,7 +629,7 @@ output client.
 | --- | --- | --- |
 | `ML_BACKEND_HOST` | `0.0.0.0` | bind address |
 | `ML_BACKEND_PORT` | `8000` | HTTP/WS port (yours: 8200) |
-| `ML_EVENT_TCP_PORT` | `8888` | legacy TCP event port (yours: 8288) |
+| `ML_EVENT_TCP_PORT` | `8888` | TCP event port (yours: 8288) |
 | `ML_CORS_ORIGINS` | `*` | allowed browser origins (§2) |
 | `ML_API_KEY` | — | require auth |
 | `ML_BACKEND_AUTOSAVE_KEEP` | `20` | autosaves kept |
