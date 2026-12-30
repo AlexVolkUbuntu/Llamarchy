@@ -36,20 +36,20 @@ drive and observe it.
 
 ```bash
 pip install -r requirements.txt
-python run_server.py                     # 0.0.0.0:8000 (+ TCP events :8888)
+python run_server.py                     # 0.0.0.0:8220 (+ TCP events :8222)
 ```
 
 Windows: same commands (Python 3.10+). Optionally create a venv first.
 
 ```bash
-python run_server.py --host 127.0.0.1 --port 9000 --tcp-port 8889
+python run_server.py --host 127.0.0.1 --port 8220 --tcp-port 8222
 ```
 
-OpenAPI docs: `http://localhost:8000/docs`
+OpenAPI docs: `http://localhost:8220/docs`
 
 ## Built-in web console
 
-Open **`http://localhost:8000/`** in any browser — the backend serves
+Open **`http://localhost:8220/`** in any browser — the backend serves
 `webui.html` (one self-contained file, no Node / no build step) with a
 full control console: live event stream, chat, agent CRUD (with
 names/tools/prompts/mcp pickers), session browser with per-session
@@ -166,7 +166,7 @@ while running:
 Enqueue a session (design brief 4.1):
 
 ```bash
-curl -X POST localhost:8000/queue/sessions -H 'Content-Type: application/json' \
+curl -X POST localhost:8220/queue/sessions -H 'Content-Type: application/json' \
      -d '{"session_name":"team-alpha","message":"continue with the plan"}'
 ```
 
@@ -181,7 +181,7 @@ Inject to an agent's next tool result — never enqueues the session
 (design brief 4.2):
 
 ```bash
-curl -X POST localhost:8000/queue/inject -H 'Content-Type: application/json' \
+curl -X POST localhost:8220/queue/inject -H 'Content-Type: application/json' \
      -d '{"session_name":"team-alpha","agent_name":"alpha","text":"check the results"}'
 ```
 
@@ -248,7 +248,7 @@ persists into history.
 * `POST /queue/inject` — inject to next tool output, no enqueueing
 * `GET /queue/inject` · `DELETE /queue/inject/{id}`
 
-### Legacy TCP events (:8888)
+### Legacy TCP events (:8222)
 
 The `send_event()` snippet from the `core_get_send_message_code` tool
 still works — messages enter the active session's history and the
@@ -283,8 +283,8 @@ web console's name picker lists the pool.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `ML_BACKEND_HOST` | `0.0.0.0` | bind address |
-| `ML_BACKEND_PORT` | `8000` | HTTP/WS port |
-| `ML_EVENT_TCP_PORT` | `8888` | legacy TCP event port |
+| `ML_BACKEND_PORT` | `8220` | HTTP/WS port |
+| `ML_EVENT_TCP_PORT` | `8222` | legacy TCP event port |
 | `ML_CORS_ORIGINS` | `*` | browser origins allowed to call the API (CORS); `""` disables |
 | `ML_BACKEND_AUTOSAVE_KEEP` | `20` | newest autosaves kept |
 | `ML_BACKEND_AUTOSAVE_MIN_INTERVAL` | `1.0` | mid-run autosave throttle (s) |
