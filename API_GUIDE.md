@@ -240,7 +240,7 @@ Messages are `{role, sender, content, timestamp}`; newest last.
 
 Every chat message that mentions a REAL local file is enriched with
 a `files` array — on the live `chat` WS/SSE events AND on the
-history messages above. The scan is the proven PyQt path scanner
+history messages above. The scan is the built-in path scanner
 (absolute paths, `./` `../` `~` references, bare names like
 `output.png` resolved against the working directory then the app
 directory), gated on a recognised extension (image / audio / video /
@@ -285,7 +285,7 @@ each on its own line, with a kind icon, the filename and its size.
 
 ---
 
-## 5. Full control — the PyQt surface (`/control/*`)
+## 5. Full control (`/control/*`)
 
 Machine-readable map: `GET /control/overview`.
 
@@ -302,7 +302,7 @@ Machine-readable map: `GET /control/overview`.
 | Wait user input (Pause User Input) checkbox | `GET` / `POST /control/pause {"paused":true}` |
 | Add file | `POST /control/attach {"path":"/home/alex/notes.txt"}` |
 
-Note the checkbox semantics (same as the desktop app): **ON** = the
+Note the checkbox semantics: **ON** = the
 round-robin waits for your message (or `POST /control/send-now`)
 before the next agent turn. Interactive sessions created via
 `/control/session/new` / `/control/session/load` now start with it **ON**
@@ -398,9 +398,8 @@ curl -s -X POST $BASE/control/catalog/reload "${AUTH[@]}"        # force-reload 
 curl -s -X POST $BASE/control/mcp/reload "${AUTH[@]}"           # force re-read of mcp_servers.json
 ```
 
-**Every list call re-reads its sources from disk first** (the proven
-PyQt behaviour — the desktop app re-scanned whenever a list was
-opened, e.g. on agent creation):
+**Every list call re-reads its sources from disk first** (lists are
+re-scanned whenever they are called, e.g. on agent creation):
 
 * `GET /control/tools` re-scans `tools/` — tool files dropped in by
   hand **or created by an agent via `core_create_tool`** appear on the
@@ -419,8 +418,7 @@ The check is a couple of `stat()` calls (file name + mtime + size);
 the actual re-import only happens when something really changed. The
 `POST .../reload` endpoints remain for explicit force-reloads, and
 `POST /control/catalog/reload` does tools + prompts + MCP registry in
-one call (the REST equivalent of the desktop app's three Refresh
-buttons). The web console applies the same contract on its side: the
+one call. The web console applies the same contract on its side: the
 agent dialog and every picker (names / tools / prompts / mcp) fetch a
 fresh `/state` snapshot at the moment they open.
 
@@ -430,7 +428,7 @@ Drop a `names.txt` (one name per line) into the backend root — or the
 directory you launch the server from — and:
 
 * the web console pre-fills every **New agent** dialog with a random
-  UNUSED name from it (the proven desktop behaviour), and
+  UNUSED name from it, and
 * the **names ▾** button opens a single-selection picker of the pool
   (names already in use are shown but not selectable).
 
@@ -514,7 +512,7 @@ Only `session_name` is required. When its turn comes, the backend:
 1. finds the **newest autosave** for that name (then `sessions/`),
 2. loads it, applies `activate`/`activate_all`,
 3. queues `message` as a user message **before** the engines start,
-4. runs the proven round-robin until the session quiesces
+4. runs the round-robin until the session quiesces
    (no agent running, pending queue empty, every agent inactive),
 5. **autosaves** it and moves to the next entry — or waits for one.
 
@@ -541,7 +539,7 @@ curl -s -X POST $BASE/queue/inject "${AUTH[@]}" -H "Content-Type: application/js
 ```
 
 * session **running** → `delivered_live:true`; the text is prepended to
-  that agent's **next tool result** (proven `tool_injection` semantics —
+  that agent's **next tool result** (`tool_injection` semantics —
   it never persists into the history).
 * session **not running** → staged (`delivered_live:false`); delivered
   automatically the next time that session runs.
@@ -576,8 +574,8 @@ future custom frontends):
   attach, pending-queue view. Every message that mentions a real
   local file ends with a "files — download" block: one clickable
   download link per file (`GET /files?…&download=1`), appended after
-  the message text, each on its own line — the desktop app's inline
-  multimedia behaviour, translated for the browser
+  the message text, each on its own line — inline multimedia
+  behaviour, translated for the browser
 * **Agents** — create / edit / rename / delete / activate / stop /
   inject, with a model picker fed by `/control/endpoints/models`.
   The New/Edit dialog has small side-box pickers:
@@ -595,7 +593,7 @@ future custom frontends):
 
 It remembers the base URL + API key in `localStorage`, so you can also
 open it from anywhere (e.g. served by backend A, pointing at backend B)
-— handy for your multi-PC plans. `GET /info` shows the old static
+— handy for your multi-PC plans. `GET /info` shows the static
 directory page.
 
 ---
