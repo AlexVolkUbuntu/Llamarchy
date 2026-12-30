@@ -379,7 +379,7 @@ original licenses and copyrights.
 | Pydantic | MIT |
 | websockets | BSD-3-Clause |
 | python-multipart | Apache-2.0 |
-| httpx (MCP server) | Apache-2.0 |
+| httpx (MCP server) | BSD-3-Clause |
 | psutil (optional) | BSD-3-Clause |
 | MCP Python SDK (optional) | MIT |
 
